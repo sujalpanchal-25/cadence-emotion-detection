@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cadence-emotion-detection
+    runtime: python
+    # Note: TensorFlow + the ~41.5 MB Bi-GRU model can exceed the 512 MB RAM
+    # limit on Render's free tier; switch to "starter" (or higher) if needed.
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"
