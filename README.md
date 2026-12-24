@@ -46,6 +46,14 @@ Try the deployed web application directly in your browser:
 - **Live App:** [Cadence — Emotion Insights](https://cadence-emotion-detection.onrender.com/)
 - **Direct URL:** https://cadence-emotion-detection.onrender.com/
 
+### Walkthrough Demo
+
+<p align="center">
+  <img src="docs/cadence-demo.gif" alt="Cadence live emotion detection demo showing sample text input, probability breakdown, dark mode, and the six emotional tones section" width="100%" />
+</p>
+
+> **Full HD Video (1440×1080, 60 fps MP4):** [Watch or download `docs/cadence-linkedin-demo.mp4`](docs/cadence-linkedin-demo.mp4) — captures live inference in Light and Dark modes, the six-emotion confidence breakdown, and the recognized emotional tones section.
+
 ---
 
 ## Screenshots
@@ -141,6 +149,8 @@ flowchart TD
 │   ├── BIGRU_model.h5           # Legacy HDF5 copy of the trained model
 │   └── tokenizer.pickle         # Fitted Keras Tokenizer saved with pickle
 ├── docs/
+│   ├── cadence-demo.gif             # Animated README walkthrough preview
+│   ├── cadence-linkedin-demo.mp4    # Full HD (1440×1080, 60 fps) demo video
 │   └── screenshots/
 │       ├── home-light.png
 │       ├── home-dark.png
@@ -166,7 +176,7 @@ flowchart TD
 - **`Artifacts/`**: Stores the serialized Bi-GRU model (`BIGRU_model.keras`, `BIGRU_model.h5`) and vocabulary tokenizer (`tokenizer.pickle`).
 - **`static/`**: Holds the separated frontend assets (`index.html`, `styles.css`, `app.js`) with a single configurable `API_CONFIG` object at the top of `static/app.js`.
 - **`requirements.txt` & `render.yaml`**: Pin compatible TensorFlow/Keras 3 and FastAPI dependencies and configure web service deployment on Render.
-- **`docs/screenshots/`**: Contains verified screenshots of the live application used in this README.
+- **`docs/`**: Contains the live demo walkthrough ([`cadence-linkedin-demo.mp4`](docs/cadence-linkedin-demo.mp4), [`cadence-demo.gif`](docs/cadence-demo.gif)) and verified UI screenshots (`docs/screenshots/`).
 
 ---
 
