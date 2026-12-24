@@ -5,6 +5,7 @@
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20%2B-FF6F00?logo=tensorflow&logoColor=white)
 ![Keras](https://img.shields.io/badge/Keras-3-D00000?logo=keras&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-18181B)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-18181B?logo=render&logoColor=46E3B7)](https://cadence-emotion-detection.onrender.com/)
 
 **Cadence** is an end-to-end Deep Learning web application that detects the emotional tone behind written text in real time. Powered by a trained **Bidirectional Gated Recurrent Unit (Bi-GRU)** neural network served through a **FastAPI** backend and a responsive vanilla web interface, it classifies user-entered sentences across six core emotion categories:
 
@@ -21,6 +22,7 @@ When a user submits a sentence or reflection, the backend normalizes the text, c
 
 ## Table of Contents
 
+- [Live Demo](#live-demo)
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
 - [Features](#features)
@@ -30,6 +32,12 @@ When a user submits a sentence or reflection, the backend normalizes the text, c
 - [API Documentation](#api-documentation)
 - [Model Workflow](#model-workflow)
 - [Future Improvements](#future-improvements)
+
+---
+
+## Live Demo
+
+Try the deployed web application in your browser: **[Cadence — Emotion Insights](https://cadence-emotion-detection.onrender.com/)**
 
 ---
 
