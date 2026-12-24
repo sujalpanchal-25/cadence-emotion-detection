@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Cadence — Emotion Insights</title>
+  <meta
+    name="description"
+    content="Every word carries an emotion. Explore the feelings behind your thoughts in real time."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Crect x='8' y='13' width='3' height='10' rx='1.5' fill='%23FAF9F6'/%3E%3Crect x='14.5' y='8' width='3' height='16' rx='1.5' fill='%23FAF9F6'/%3E%3Crect x='21' y='11' width='3' height='12' rx='1.5' fill='%23A5B4FC'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to emotion analyzer</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Cadence home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="9" width="3" height="10" rx="1.5" fill="currentColor" />
+            <rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="currentColor" />
+            <rect x="17" y="7" width="3" height="12" rx="1.5" class="brand-mark-accent" />
+          </svg>
+        </span>
+        <span class="brand-name">cadence</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#workspace" class="nav-link">Analyze</a>
+        <a href="#emotions-guide" class="nav-link">Emotions</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <svg class="theme-icon theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="health-pill"
+          class="status-pill status-pill--checking"
+          aria-live="polite"
+          title="Click to check service availability"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="health-text" class="status-text">Checking status</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">Real-time emotional reflection</p>
+        <h1 class="hero-title">Every word carries an emotion.</h1>
+        <p class="hero-subtitle">
+          Sometimes, a sentence says more than words. Discover the emotions behind your thoughts.
+        </p>
+
+        <div class="hero-spectrum" aria-hidden="true">
+          <span class="spectrum-line"></span>
+          <div class="spectrum-nodes">
+            <span class="spectrum-node" data-tone="sadness"></span>
+            <span class="spectrum-node" data-tone="joy"></span>
+            <span class="spectrum-node" data-tone="love"></span>
+            <span class="spectrum-node" data-tone="anger"></span>
+            <span class="spectrum-node" data-tone="fear"></span>
+            <span class="spectrum-node" data-tone="surprise"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="Emotion analysis workspace">
+      <div class="container">
+        <div class="workspace-grid">
+          <!-- Left column: Thought composer -->
+          <section class="card composer-card" aria-labelledby="composer-heading">
+            <div class="card-header">
+              <label id="composer-heading" for="thought-input" class="card-title">
+                Your reflection
+              </label>
+              <span class="shortcut-hint" id="shortcut-hint">Ctrl + Enter to analyze</span>
+            </div>
+
+            <div class="textarea-shell">
+              <textarea
+                id="thought-input"
+                class="thought-input"
+                rows="6"
+                maxlength="10000"
+                placeholder="Write a thought, a journal note, or a message on your mind — for example, &ldquo;I finally finished the project I worked on all month and I feel so relieved.&rdquo;"
+                aria-describedby="char-counter input-feedback"
+              ></textarea>
+            </div>
+
+            <div class="composer-meta">
+              <span id="char-counter" class="char-counter">0 / 10,000</span>
+              <button type="button" id="clear-btn" class="ghost-btn" hidden>
+                Clear text
+              </button>
+            </div>
+
+            <div id="input-feedback" class="inline-alert" role="alert" hidden></div>
+
+            <div class="examples-block">
+              <p class="examples-label" id="examples-label">Try an example</p>
+              <div class="examples-list" id="examples-list" aria-labelledby="examples-label">
+                <button
+                  type="button"
+                  class="example-chip"
+                  data-example="I just heard the wonderful news and I cannot stop smiling."
+                >
+                  Hearing wonderful news
+                </button>
+                <button
+                  type="button"
+                  class="example-chip"
+                  data-example="I am deeply grateful to have people who truly care about me."
+                >
+                  Feeling deeply grateful
+                </button>
+                <button
+                  type="button"
+                  class="example-chip"
+                  data-example="Everything feels so quiet tonight and I miss how things used to be."
+                >
+                  A quiet, heavy evening
+                </button>
+                <button
+                  type="button"
+                  class="example-chip"
+                  data-example="Wait, you drove all the way across town just to surprise me tonight?"
+                >
+                  An unexpected visit
+                </button>
+              </div>
+            </div>
+
+            <div class="composer-actions">
+              <button type="button" id="analyze-btn" class="primary-btn" disabled>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Analyze Emotion</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right column: Prediction results -->
+          <section
+            class="card results-card"
+            id="results-card"
+            aria-label="Emotion analysis results"
+            aria-live="polite"
+          >
+            <!-- Initial empty state -->
+            <div id="state-empty" class="state-panel state-empty">
+              <div class="empty-visual" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" class="empty-ring-outer" stroke-width="1.5" />
+                  <circle cx="28" cy="28" r="16" class="empty-ring-inner" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="28" cy="28" r="5" class="empty-ring-core" />
+                </svg>
+              </div>
+              <h2 class="state-title">Ready when you are</h2>
+              <p class="state-description">
+                Enter a sentence on the left or pick an example to see the strongest emotion and how all six feelings compare.
+              </p>
+              <div class="empty-emotions" aria-hidden="true">
+                <span class="mini-pill">😢 Sadness</span>
+                <span class="mini-pill">😃 Joy</span>
+                <span class="mini-pill">💘 Love</span>
+                <span class="mini-pill">😡 Anger</span>
+                <span class="mini-pill">😨 Fear</span>
+                <span class="mini-pill">😲 Surprise</span>
+              </div>
+            </div>
+
+            <!-- Loading state -->
+            <div id="state-loading" class="state-panel state-loading" hidden>
+              <div class="loading-skeleton-hero">
+                <div class="skeleton-line skeleton-pill"></div>
+                <div class="skeleton-row">
+                  <div class="skeleton-circle"></div>
+                  <div class="skeleton-stack">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-sub"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="loading-skeleton-bars" aria-hidden="true">
+                <div class="skeleton-bar-item"></div>
+                <div class="skeleton-bar-item"></div>
+                <div class="skeleton-bar-item"></div>
+                <div class="skeleton-bar-item"></div>
+                <div class="skeleton-bar-item"></div>
+                <div class="skeleton-bar-item"></div>
+              </div>
+              <p class="loading-caption">Reading the emotional tone of your words…</p>
+            </div>
+
+            <!-- Error / unavailable state -->
+            <div id="state-error" class="state-panel state-error" role="alert" hidden>
+              <div class="error-badge" aria-hidden="true">!</div>
+              <h2 id="error-title" class="state-title">Unable to analyze right now</h2>
+              <p id="error-message" class="state-description">
+                We could not reach the emotion analysis service. Please verify it is running and try again.
+              </p>
+              <button type="button" id="retry-btn" class="secondary-btn">
+                Try again
+              </button>
+            </div>
+
+            <!-- Success prediction results -->
+            <div id="state-results" class="state-results" hidden>
+              <div class="result-hero" id="result-hero" data-emotion="joy">
+                <div class="result-hero-top">
+                  <span class="result-badge">Primary emotion</span>
+                  <span class="confidence-pill">
+                    <strong id="result-confidence">0%</strong> confidence
+                  </span>
+                </div>
+
+                <div class="result-main">
+                  <span id="result-emoji" class="result-emoji" aria-hidden="true">😃</span>
+                  <div class="result-copy">
+                    <h2 id="result-emotion" class="result-emotion">Joy</h2>
+                    <p id="result-caption" class="result-caption"></p>
+                  </div>
+                </div>
+
+                <blockquote id="result-quote" class="result-quote"></blockquote>
+              </div>
+
+              <div class="breakdown-section">
+                <div class="breakdown-header">
+                  <span class="breakdown-title">All six emotions</span>
+                  <span class="breakdown-note">Confidence breakdown</span>
+                </div>
+                <ul
+                  id="probability-list"
+                  class="probability-list"
+                  aria-label="Probability distribution across all six emotions"
+                ></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="emotions-guide" id="emotions-guide" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="guide-header">
+          <h2 id="guide-heading" class="guide-title">Six emotional tones recognized</h2>
+          <p class="guide-subtitle">
+            Each message is weighed across six distinct feelings so subtle blends stand out clearly.
+          </p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-item" data-tone="joy">
+            <span class="guide-emoji" aria-hidden="true">😃</span>
+            <div>
+              <h3 class="guide-name">Joy</h3>
+              <p class="guide-desc">Warmth, gratitude, relief, and bright moments.</p>
+            </div>
+          </article>
+          <article class="guide-item" data-tone="love">
+            <span class="guide-emoji" aria-hidden="true">💘</span>
+            <div>
+              <h3 class="guide-name">Love</h3>
+              <p class="guide-desc">Affection, tenderness, devotion, and closeness.</p>
+            </div>
+          </article>
+          <article class="guide-item" data-tone="sadness">
+            <span class="guide-emoji" aria-hidden="true">😢</span>
+            <div>
+              <h3 class="guide-name">Sadness</h3>
+              <p class="guide-desc">Loss, longing, heaviness, and quiet reflection.</p>
+            </div>
+          </article>
+          <article class="guide-item" data-tone="anger">
+            <span class="guide-emoji" aria-hidden="true">😡</span>
+            <div>
+              <h3 class="guide-name">Anger</h3>
+              <p class="guide-desc">Frustration, tension, injustice, and sharp edges.</p>
+            </div>
+          </article>
+          <article class="guide-item" data-tone="fear">
+            <span class="guide-emoji" aria-hidden="true">😨</span>
+            <div>
+              <h3 class="guide-name">Fear</h3>
+              <p class="guide-desc">Worry, uncertainty, apprehension, and alarm.</p>
+            </div>
+          </article>
+          <article class="guide-item" data-tone="surprise">
+            <span class="guide-emoji" aria-hidden="true">😲</span>
+            <div>
+              <h3 class="guide-name">Surprise</h3>
+              <p class="guide-desc">Wonder, sudden turns, and unexpected moments.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">cadence</span>
+      <span class="footer-note">Thoughts are analyzed in real time and never stored.</span>
+    </div>
+  </footer>
+</body>
+</html>
